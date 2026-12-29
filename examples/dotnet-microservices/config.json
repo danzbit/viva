@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "goal": "Grow from middle to senior .NET developer by building an order system that survives failures",
+  "goalType": "level",
+  "area": ".NET backend and distributed systems",
+  "level": "senior",
+  "format": "mixed",
+  "strictness": "soft",
+  "hoursPerWeek": 9,
+  "startDate": "2027-01-04",
+  "deadline": null,
+  "project": {
+    "kind": "suggested",
+    "description": "An online shop: a modular monolith that grows into microservices, with a small web client"
+  },
+  "chatLanguage": "en",
+  "englishOnly": false,
+  "checks": [
+    {
+      "name": "build",
+      "command": "dotnet build",
+      "cwd": "server"
+    },
+    {
+      "name": "tests",
+      "command": "dotnet test",
+      "cwd": "server"
+    }
+  ],
+  "protectedPaths": [
+    "server/src/**/Domain/**",
+    "server/src/**/*Outbox*",
+    "server/src/**/*Inbox*",
+    "server/src/**/*Saga*",
+    "server/src/**/*Idempoten*"
+  ]
+}

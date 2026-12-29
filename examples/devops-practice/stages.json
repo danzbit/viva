@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "1",
+      "title": "A supervisor that heals a service",
+      "hours": 8,
+      "weeks": 2,
+      "gate": "hard",
+      "file": "stages/01.md",
+      "requires": [],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Node.js child processes",
+          "url": "https://nodejs.org/api/child_process.html"
+        },
+        {
+          "title": "Node.js test runner",
+          "url": "https://nodejs.org/api/test.html"
+        },
+        {
+          "title": "Node.js globals",
+          "url": "https://nodejs.org/api/globals.html"
+        },
+        {
+          "title": "Kubernetes probes",
+          "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
+        }
+      ],
+      "adrs": [],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "command",
+          "command": "node --test test/restart.test.mjs",
+          "message": "No passing restart test"
+        },
+        {
+          "type": "pattern",
+          "folder": "test",
+          "glob": "**/*.mjs",
+          "pattern": "restarts a service that exited",
+          "message": "The restart test is missing"
+        },
+        {
+          "type": "command",
+          "command": "node --test test/health.test.mjs",
+          "message": "No passing health check test"
+        },
+        {
+          "type": "pattern",
+          "folder": "test",
+          "glob": "**/*.mjs",
+          "pattern": "restarts a service that stopped answering",
+          "message": "The health check test is missing"
+        },
+        {
+          "type": "command",
+          "command": "node --test test/backoff.test.mjs",
+          "message": "No passing crash loop test"
+        },
+        {
+          "type": "pattern",
+          "folder": "test",
+          "glob": "**/*.mjs",
+          "pattern": "gives up after too many restarts",
+          "message": "The crash loop test is missing"
+        }
+      ]
+    }
+  ]
+}

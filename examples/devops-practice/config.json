@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "goal": "Move from support engineering towards junior DevOps by building a dependency-free self-healing service supervisor in Node.js.",
+  "goalType": "level",
+  "area": "DevOps",
+  "level": "junior",
+  "format": "practice",
+  "strictness": "hard",
+  "hoursPerWeek": 5,
+  "startDate": "2027-01-04",
+  "deadline": null,
+  "project": {
+    "kind": "own",
+    "description": "A small self-healing supervisor in Node.js with no dependencies: it starts a service, checks its health and restarts it when it dies. The learner writes the code in src/. Keep the whole plan to one short module, one to two weeks."
+  },
+  "chatLanguage": "en",
+  "englishOnly": false,
+  "checks": [
+    {
+      "name": "tests",
+      "command": "node --test",
+      "cwd": "."
+    }
+  ],
+  "protectedPaths": [
+    "src/**"
+  ]
+}

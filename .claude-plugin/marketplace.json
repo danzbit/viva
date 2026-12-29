@@ -1,0 +1,12 @@
+{
+  "name": "viva",
+  "description": "Viva: a mentor and examiner for developers",
+  "owner": { "name": "danzbit" },
+  "plugins": [
+    {
+      "name": "viva",
+      "source": "./plugin",
+      "description": "Learn by building and defending: assessment, personal plan, gates and an independent examiner."
+    }
+  ]
+}

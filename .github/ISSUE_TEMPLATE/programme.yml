@@ -1,0 +1,24 @@
+name: Programme
+description: Suggest or offer a plan for an area
+labels: [programme]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Area and goal
+      placeholder: Data engineering, from junior to middle
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: What would you like to do?
+      options:
+        - I want to share a plan I used
+        - I am looking for a plan
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "1",
+      "title": "Go core and a tested HTTP API",
+      "hours": 6,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/01.md",
+      "requires": [],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Effective Go",
+          "url": "https://go.dev/doc/effective_go"
+        },
+        {
+          "title": "Table-driven tests",
+          "url": "https://go.dev/wiki/TableDrivenTests"
+        },
+        {
+          "title": "net/http/httptest",
+          "url": "https://pkg.go.dev/net/http/httptest"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func TestCreateEvent",
+          "message": "No TestCreateEvent test"
+        },
+        {
+          "type": "command",
+          "command": "go test -run TestCreateEvent ./internal/api",
+          "message": "No passing test for event creation"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Concurrency and the delivery engine",
+      "hours": 12,
+      "weeks": 2,
+      "gate": "hard",
+      "file": "stages/02.md",
+      "requires": [
+        "1"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Pipelines and cancellation",
+          "url": "https://go.dev/blog/pipelines"
+        },
+        {
+          "title": "Go memory model",
+          "url": "https://go.dev/ref/mem"
+        },
+        {
+          "title": "Data race detector",
+          "url": "https://go.dev/doc/articles/race_detector"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "001",
+          "topic": "worker pool or one goroutine for each delivery"
+        }
+      ],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func TestPoolDeliversAll",
+          "message": "No TestPoolDeliversAll test"
+        },
+        {
+          "type": "command",
+          "command": "go test -run TestPoolDeliversAll ./internal/delivery",
+          "message": "No passing test for the pool"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Testing concurrent code",
+      "hours": 6,
+      "weeks": 1,
+      "gate": "hard",
+      "file": "stages/03.md",
+      "requires": [
+        "2"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "testing/synctest",
+          "url": "https://pkg.go.dev/testing/synctest"
+        },
+        {
+          "title": "net/http/httptest",
+          "url": "https://pkg.go.dev/net/http/httptest"
+        }
+      ],
+      "adrs": [],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 1,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func TestPoolSlowSubscriber",
+          "message": "No TestPoolSlowSubscriber test"
+        },
+        {
+          "type": "command",
+          "command": "go test -run TestPoolSlowSubscriber ./internal/delivery",
+          "message": "No passing test for a slow subscriber"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Context, retries and graceful shutdown",
+      "hours": 12,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/04.md",
+      "requires": [
+        "3"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Go concurrency patterns: context",
+          "url": "https://go.dev/blog/context"
+        },
+        {
+          "title": "Server.Shutdown",
+          "url": "https://pkg.go.dev/net/http#Server.Shutdown"
+        },
+        {
+          "title": "Timeouts, retries, and backoff with jitter",
+          "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "002",
+          "topic": "which failures to retry, how often, and what happens after the last try"
+        }
+      ],
+      "labs": 0,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func TestRetryBackoff",
+          "message": "No TestRetryBackoff test"
+        },
+        {
+          "type": "command",
+          "command": "go test -run TestRetryBackoff ./internal/retry",
+          "message": "No passing test for retries"
+        },
+        {
+          "type": "pattern",
+          "folder": ".",
+          "glob": "**/*.go",
+          "pattern": "\\.Shutdown\\(",
+          "message": "The server is never shut down gracefully"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Per-subscriber rate limiting",
+      "hours": 6,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/05.md",
+      "requires": [
+        "4"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "x/time/rate",
+          "url": "https://pkg.go.dev/golang.org/x/time/rate"
+        }
+      ],
+      "adrs": [],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func TestLimiterBurst",
+          "message": "No TestLimiterBurst test"
+        },
+        {
+          "type": "command",
+          "command": "go test -run TestLimiterBurst ./internal/ratelimit",
+          "message": "No passing test for the limiter"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Measure and defend",
+      "hours": 6,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/06.md",
+      "requires": [
+        "5"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Go diagnostics",
+          "url": "https://go.dev/doc/diagnostics"
+        },
+        {
+          "title": "Guide to the Go garbage collector",
+          "url": "https://go.dev/doc/gc-guide"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 0,
+      "report": "Profile and benchmark results for the delivery service",
+      "mocks": 2,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "internal",
+          "glob": "**/*_test.go",
+          "pattern": "func BenchmarkDelivery",
+          "message": "No BenchmarkDelivery benchmark"
+        },
+        {
+          "type": "file",
+          "path": "docs/report.md",
+          "message": "No measurement report"
+        }
+      ]
+    }
+  ]
+}

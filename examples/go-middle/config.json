@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "goal": "Pass middle Go developer interviews on the core topics, with concurrency and testing as my strongest areas, backed by one project I can defend.",
+  "goalType": "interview",
+  "area": "Go backend",
+  "level": "middle",
+  "format": "mixed",
+  "strictness": "soft",
+  "hoursPerWeek": 6,
+  "startDate": "2027-01-04",
+  "deadline": null,
+  "project": {
+    "kind": "suggested",
+    "description": "Webhook delivery service: an HTTP API that accepts events and delivers them to subscribers, with a worker pool, retries with backoff, a per-subscriber rate limit and graceful shutdown."
+  },
+  "chatLanguage": "en",
+  "englishOnly": false,
+  "checks": [
+    {
+      "name": "tests",
+      "command": "go test ./...",
+      "cwd": "."
+    },
+    {
+      "name": "vet",
+      "command": "go vet ./...",
+      "cwd": "."
+    }
+  ],
+  "protectedPaths": [
+    "internal/delivery/**",
+    "internal/retry/**",
+    "internal/ratelimit/**"
+  ]
+}

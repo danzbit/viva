@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "1",
+      "title": "CSRF",
+      "hours": 2.5,
+      "weeks": 1,
+      "gate": "none",
+      "file": "stages/01.md",
+      "requires": [],
+      "covers": [],
+      "sources": [
+        {
+          "title": "MDN: Cross-site request forgery",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+        },
+        {
+          "title": "web.dev: same-site and same-origin",
+          "url": "https://web.dev/articles/same-site-same-origin"
+        },
+        {
+          "title": "OWASP CSRF Prevention Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 1,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "2",
+      "title": "Sessions and cookies",
+      "hours": 2.5,
+      "weeks": 1,
+      "gate": "none",
+      "file": "stages/02.md",
+      "requires": [
+        "1"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "OWASP Session Management Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        },
+        {
+          "title": "MDN: Set-Cookie",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 1,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    }
+  ]
+}

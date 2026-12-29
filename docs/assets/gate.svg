@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="t d">
+  <title id="t">A module in Viva: a closed gate, a defence question and a failed defence</title>
+  <desc id="d">The learner types /viva:next. The gate is closed because the tests fail. After a fix the gate opens, a question reveals a bug, and the defence ends with 8 of 10 but not passed, because one answer scored zero.</desc>
+  <style>
+    .bg { fill: #14213d; }
+    text { font: 16px Consolas, Menlo, "DejaVu Sans Mono", monospace; fill: #e5e9f0; }
+    .cmd { fill: #fca311; font-weight: bold; }
+    .bad { fill: #ff8a80; }
+    .good { fill: #8ce99a; }
+    .dim { fill: #9aa7bd; }
+    @keyframes a1 { 0%, 3% { opacity: 0; } 5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a2 { 0%, 10% { opacity: 0; } 12%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a3 { 0%, 24% { opacity: 0; } 26%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a4 { 0%, 31% { opacity: 0; } 33%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a5 { 0%, 48% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes a6 { 0%, 66% { opacity: 0; } 68%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    #g1 { animation: a1 18s infinite; }
+    #g2 { animation: a2 18s infinite; }
+    #g3 { animation: a3 18s infinite; }
+    #g4 { animation: a4 18s infinite; }
+    #g5 { animation: a5 18s infinite; }
+    #g6 { animation: a6 18s infinite; }
+    @media (prefers-reduced-motion: reduce) { g { animation: none !important; } }
+  </style>
+  <rect class="bg" width="880" height="500" rx="12"/>
+  <circle cx="26" cy="24" r="6" fill="#ff8a80"/><circle cx="46" cy="24" r="6" fill="#fca311"/><circle cx="66" cy="24" r="6" fill="#8ce99a"/>
+  <g id="g1"><text class="cmd" x="28" y="70">&gt; /viva:next</text></g>
+  <g id="g2">
+    <text class="bad" x="28" y="98">The gate for stage 1 is closed. Left to do:</text>
+    <text x="28" y="122">- tests: "node --test" exit code 1</text>
+  </g>
+  <g id="g3"><text class="cmd" x="28" y="166">&gt; /viva:next</text><text class="dim" x="160" y="166">(after a fix)</text></g>
+  <g id="g4">
+    <text class="good" x="28" y="194">The gate for stage 1 is open.</text>
+    <text x="28" y="222">Question 5 of 7: run the supervisor without a healthUrl, on a service</text>
+    <text x="28" y="246">that works well but crashes about once a day. What happens over two weeks?</text>
+  </g>
+  <g id="g5">
+    <text class="cmd" x="28" y="290">&gt; This is a bug in my code. The failure count only resets after</text>
+    <text class="cmd" x="28" y="314">  a successful health check, and without a healthUrl there are none.</text>
+  </g>
+  <g id="g6">
+    <text class="bad" x="28" y="358">Defence result: 8 of 10, not passed. The module stays open.</text>
+    <text x="28" y="386">Four answers got 2 out of 2. Question 1 had no explanation and got 0.</text>
+    <text x="28" y="414">Plan: explain the main idea in two minutes, then /viva:next again.</text>
+  </g>
+  <text class="dim" x="28" y="470">Shortened from a real test run with a simulated learner</text>
+</svg>

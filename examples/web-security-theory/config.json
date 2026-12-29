@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "goal": "Refresh web security (XSS, CSRF, SQL injection, sessions) with a short plan of about two weeks",
+  "goalType": "refresh",
+  "area": "Web security for backend developers",
+  "level": "none",
+  "format": "theory",
+  "strictness": "none",
+  "hoursPerWeek": 3,
+  "startDate": "2027-01-04",
+  "deadline": null,
+  "project": {
+    "kind": "none",
+    "description": ""
+  },
+  "chatLanguage": "en",
+  "englishOnly": false,
+  "checks": [],
+  "protectedPaths": []
+}

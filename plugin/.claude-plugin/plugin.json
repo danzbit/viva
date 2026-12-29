@@ -1,0 +1,10 @@
+{
+  "name": "viva",
+  "version": "0.1.0",
+  "description": "Learn by building and defending: an assessment, a personal plan for any software area, gates that check your work and an independent examiner.",
+  "author": { "name": "danzbit", "url": "https://github.com/danzbit" },
+  "homepage": "https://github.com/danzbit/viva",
+  "repository": "https://github.com/danzbit/viva",
+  "license": "MIT",
+  "keywords": ["learning", "mentor", "interview", "tutor", "spaced-repetition", "career"]
+}

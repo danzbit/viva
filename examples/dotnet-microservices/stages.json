@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "0",
+      "title": "Foundation",
+      "hours": 9,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/00.md",
+      "requires": [],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Integration tests in ASP.NET Core",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests"
+        },
+        {
+          "title": "Health checks in ASP.NET Core",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks"
+        },
+        {
+          "title": "Choosing a testing strategy for EF Core",
+          "url": "https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "001",
+          "topic": "how the project runs locally: containers or local services"
+        }
+      ],
+      "labs": 0,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "server/tests",
+          "glob": "**/*.cs",
+          "pattern": "Npgsql",
+          "message": "No test against real PostgreSQL (Npgsql not found in server/tests)"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Modular monolith and DDD",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/01.md",
+      "requires": [
+        "0"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Bounded Context",
+          "url": "https://martinfowler.com/bliki/BoundedContext.html"
+        },
+        {
+          "title": "DDD Aggregate",
+          "url": "https://martinfowler.com/bliki/DDD_Aggregate.html"
+        },
+        {
+          "title": "Monolith First",
+          "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "002",
+          "topic": "module boundaries and what we extract first"
+        }
+      ],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "server/src/Modules",
+          "glob": "**/*.cs",
+          "pattern": "namespace [^;{]*Domain",
+          "message": "The modules have no domain code (namespaces with Domain)"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Kafka, Outbox, Inbox",
+      "hours": 27,
+      "weeks": 3,
+      "gate": "hard",
+      "file": "stages/02.md",
+      "requires": [
+        "1"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Apache Kafka documentation",
+          "url": "https://kafka.apache.org/documentation/"
+        },
+        {
+          "title": "Transactional outbox",
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html"
+        },
+        {
+          "title": "Idempotent consumer",
+          "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "003",
+          "topic": "partition key"
+        },
+        {
+          "number": "004",
+          "topic": "event ordering with several Outbox senders"
+        }
+      ],
+      "labs": 5,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "server/src",
+          "glob": "**/*.cs",
+          "pattern": "Outbox",
+          "message": "No Outbox implementation in server/src"
+        },
+        {
+          "type": "pattern",
+          "folder": "server/src",
+          "glob": "**/*.cs",
+          "pattern": "Inbox",
+          "message": "No Inbox implementation in server/src"
+        },
+        {
+          "type": "pattern",
+          "folder": "server/tests",
+          "glob": "**/*.cs",
+          "pattern": "Inbox|[Dd]uplicate",
+          "message": "No test for a duplicate message"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Saga and payments",
+      "hours": 27,
+      "weeks": 3,
+      "gate": "hard",
+      "file": "stages/03.md",
+      "requires": [
+        "2"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Saga",
+          "url": "https://microservices.io/patterns/data/saga.html"
+        },
+        {
+          "title": "Idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "005",
+          "topic": "orchestration or choreography"
+        },
+        {
+          "number": "006",
+          "topic": "why the payment comes after the reservation"
+        }
+      ],
+      "labs": 3,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": [
+        {
+          "type": "pattern",
+          "folder": "server/src",
+          "glob": "**/*.cs",
+          "pattern": "Saga",
+          "message": "No saga in server/src"
+        },
+        {
+          "type": "pattern",
+          "folder": "server/tests",
+          "glob": "**/*.cs",
+          "pattern": "Saga|[Cc]ompensat",
+          "message": "No saga tests"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Data and resilience",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "hard",
+      "file": "stages/04.md",
+      "requires": [
+        "3"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Transaction isolation in PostgreSQL",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "title": "Handling concurrency conflicts in EF Core",
+          "url": "https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+        },
+        {
+          "title": "Circuit Breaker pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "007",
+          "topic": "locking strategy in Inventory"
+        }
+      ],
+      "labs": 4,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "5",
+      "title": "Tests and tracing",
+      "hours": 9,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/05.md",
+      "requires": [
+        "4"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "W3C Trace Context",
+          "url": "https://www.w3.org/TR/trace-context/"
+        },
+        {
+          "title": "Traces in OpenTelemetry",
+          "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+        },
+        {
+          "title": "The Practical Test Pyramid",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        }
+      ],
+      "adrs": [],
+      "labs": 1,
+      "notes": 0,
+      "report": "Test suite time and stability: before and after a speed-up",
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "K1",
+      "title": "Interview core",
+      "hours": 9,
+      "weeks": 1,
+      "gate": "soft",
+      "file": "stages/k1.md",
+      "requires": [
+        "5"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Architectural decision records",
+          "url": "https://adr.github.io/"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 0,
+      "report": null,
+      "mocks": 2,
+      "evidence": []
+    },
+    {
+      "id": "6",
+      "title": "CQRS, cache and gateway",
+      "hours": 27,
+      "weeks": 3,
+      "gate": "soft",
+      "file": "stages/06.md",
+      "requires": [
+        "K1"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "CQRS",
+          "url": "https://martinfowler.com/bliki/CQRS.html"
+        },
+        {
+          "title": "Cache-Aside pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "008",
+          "topic": "where CQRS is needed and where it is not"
+        }
+      ],
+      "labs": 2,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "7",
+      "title": "Contracts and versions",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/07.md",
+      "requires": [
+        "6"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Schema evolution and compatibility",
+          "url": "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
+        },
+        {
+          "title": "Pact documentation",
+          "url": "https://docs.pact.io/"
+        },
+        {
+          "title": "Parallel Change",
+          "url": "https://martinfowler.com/bliki/ParallelChange.html"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "009",
+          "topic": "rules for changing contracts"
+        }
+      ],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "8",
+      "title": "Observability and load",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/08.md",
+      "requires": [
+        "7"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Service Level Objectives",
+          "url": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "title": "Grafana k6 documentation",
+          "url": "https://grafana.com/docs/k6/latest/"
+        }
+      ],
+      "adrs": [],
+      "labs": 2,
+      "notes": 0,
+      "report": "Finding the bottleneck: the limit before, the change, the limit after",
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "9",
+      "title": "Security and shutdown",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/09.md",
+      "requires": [
+        "8"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "JSON Web Token Best Current Practices",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8725"
+        },
+        {
+          "title": "OpenID Connect Core",
+          "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+        },
+        {
+          "title": ".NET Generic Host",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host"
+        }
+      ],
+      "adrs": [
+        {
+          "number": "010",
+          "topic": "trust between services: tokens or mTLS"
+        }
+      ],
+      "labs": 1,
+      "notes": 0,
+      "report": null,
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "10",
+      "title": "Antipattern audit",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "soft",
+      "file": "stages/10.md",
+      "requires": [
+        "9"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Strangler Fig",
+          "url": "https://martinfowler.com/bliki/StranglerFigApplication.html"
+        },
+        {
+          "title": "Team Topologies: key concepts",
+          "url": "https://teamtopologies.com/key-concepts"
+        }
+      ],
+      "adrs": [],
+      "labs": 1,
+      "notes": 0,
+      "report": "Distributed monolith against the main version: latency and availability",
+      "mocks": 0,
+      "evidence": []
+    },
+    {
+      "id": "K2",
+      "title": "Finish",
+      "hours": 18,
+      "weeks": 2,
+      "gate": "hard",
+      "file": "stages/k2.md",
+      "requires": [
+        "10"
+      ],
+      "covers": [],
+      "sources": [
+        {
+          "title": "Postmortem culture",
+          "url": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "title": "Architectural decision records",
+          "url": "https://adr.github.io/"
+        }
+      ],
+      "adrs": [],
+      "labs": 0,
+      "notes": 0,
+      "report": null,
+      "mocks": 1,
+      "evidence": []
+    }
+  ]
+}
